@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+
+# 日志
+logs/
+
+# Chrome 测试缓存（不提交）
+data/chrome_profile/
+
+# 数据库 WAL 临时文件
+*.db-shm
+*.db-wal
+
+# 环境变量
+.env

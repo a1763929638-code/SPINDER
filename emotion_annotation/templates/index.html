@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotion Annotation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <span class="logo">🎭 Emotion<span>Annotator</span></span>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm" id="btn-export-all">⬇ Export All</button>
+    <button class="btn btn-ghost btn-sm" id="btn-export">⬇ Export File</button>
+    <button class="btn btn-primary btn-sm" id="btn-upload">＋ Upload File</button>
+  </header>
+
+  <!-- ── Left: File List ── -->
+  <aside class="panel-files">
+    <div class="panel-header">
+      <span>Files</span>
+    </div>
+    <div class="file-list" id="file-list"></div>
+  </aside>
+
+  <!-- ── Centre: Player + Annotations ── -->
+  <main class="panel-main">
+
+    <!-- Player -->
+    <div class="player-area">
+      <div class="media-wrapper" id="media-wrapper">
+        <div class="placeholder-msg">⬆ Upload or select a file to begin annotation</div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-wrap" id="timeline">
+        <div class="timeline-progress" id="timeline-progress"></div>
+        <div class="timeline-cursor"  id="timeline-cursor"></div>
+      </div>
+      <div class="time-labels">
+        <span class="t-start">0:00</span>
+        <span style="color:var(--text-muted);font-size:11px">Click timeline to seek</span>
+        <span class="t-end">0:00</span>
+      </div>
+    </div>
+
+    <!-- Marking controls -->
+    <div class="annotation-controls">
+      <button class="btn btn-ghost" id="btn-mark">⏺ Start Mark</button>
+
+      <div class="time-input-group">
+        <label>Start</label>
+        <input class="time-input" type="number" id="time-start" placeholder="0.000" step="0.001" min="0" />
+      </div>
+      <div class="time-input-group">
+        <label>End</label>
+        <input class="time-input" type="number" id="time-end" placeholder="0.000" step="0.001" min="0" />
+      </div>
+
+      <button class="btn btn-primary" id="btn-save">💾 Save</button>
+    </div>
+
+    <!-- Annotation list -->
+    <div class="annotation-list-wrap">
+      <div class="annotation-list-header">
+        <h3>Annotations <span class="badge" id="ann-count">0</span></h3>
+      </div>
+      <div id="ann-list"></div>
+    </div>
+  </main>
+
+  <!-- ── Right: Emotion Controls ── -->
+  <aside class="panel-emotions">
+
+    <!-- Annotator ID -->
+    <div class="panel-section">
+      <div class="panel-section-title">Annotator</div>
+      <input class="annotator-input" id="annotator-input" type="text" placeholder="Your ID" />
+    </div>
+
+    <!-- Emotion buttons -->
+    <div class="panel-section" style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+      <div class="panel-section-title">Emotion Label</div>
+      <div class="emotions-grid">
+        {% for emotion in emotions %}
+        <button class="emotion-btn" data-emotion="{{ emotion.id }}"
+                style="color: {{ emotion.color }}">
+          <span class="emotion-icon">{{ emotion.icon }}</span>
+          <span>{{ emotion.name }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Confidence -->
+    <div class="control-group">
+      <label>Confidence</label>
+      <div class="slider-row">
+        <input type="range" id="confidence-slider" min="0" max="1" step="0.05" value="1" />
+        <span class="slider-val" id="confidence-val">1.00</span>
+      </div>
+    </div>
+
+    <!-- Intensity -->
+    <div class="control-group">
+      <label>Intensity</label>
+      <div class="intensity-btns">
+        <button class="intensity-btn" data-intensity="low">Low</button>
+        <button class="intensity-btn active" data-intensity="medium">Medium</button>
+        <button class="intensity-btn" data-intensity="high">High</button>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="control-group">
+      <label>Notes</label>
+      <textarea class="notes-input" id="notes-input" placeholder="Optional notes…"></textarea>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ── Upload Modal ── -->
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal">
+    <h2>Upload Audio / Video</h2>
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" id="file-input"
+             accept=".mp3,.wav,.flac,.ogg,.m4a,.mp4,.avi,.mov,.mkv,.webm" />
+      <div class="dz-icon">📂</div>
+      <p>Drag & drop or click to browse</p>
+      <p><small>Supported: MP3, WAV, FLAC, OGG, M4A, MP4, AVI, MOV, MKV, WEBM</small></p>
+    </div>
+    <div class="upload-progress" id="upload-progress">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-ghost" id="modal-close">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast notifications ── -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+scraper:
+  base_url: "https://oatd.org"
+  search_url: "https://oatd.org/oatd/search"
+  max_records: 5500          # 目标采集记录数
+  records_per_page: 10       # OATD 每页显示 10 条
+  concurrency: 5             # 并发 Playwright Page 数量（详情页）
+  search_concurrency: 2      # 并发 Playwright Page 数量（搜索页）
+  request_delay: 1.0         # 请求间隔（秒），OAI 模式建议 ≥ 0.5，HTML 模式建议 ≥ 1.0
+  timeout: 30                # HTTP 请求超时（秒）
+  retry_times: 5             # 单个请求最大重试次数
+  retry_delay: 5.0           # 初始重试等待（秒，每次指数翻倍）
+  retry_backoff: 2.0         # 指数退避乘数
+  output_dir: "data/papers"  # 导出文件目录
+  db_path: "data/oatd.db"    # SQLite 数据库路径
+  log_dir: "logs"            # 日志目录
+  log_level: "INFO"          # 日志级别：DEBUG / INFO / WARNING / ERROR
+  export_formats:
+    - json
+    - csv
+  proxy: null                # HTTP 代理，如 "http://127.0.0.1:7890"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+  checkpoint_interval: 100   # 每 N 条保存一次断点
+  status_interval: 50        # 每 N 条打印一次进度
+
+annotation:
+  host: "127.0.0.1"          # 监听地址
+  port: 8000                 # 监听端口
+  upload_dir: "data/media"   # 上传文件存储目录
+  output_dir: "data/annotations"  # 标注导出目录
+  db_path: "data/annotation.db"   # 标注数据库路径
+  max_file_size_mb: 500      # 单文件最大上传大小（MB）
+  allowed_extensions:        # 允许上传的文件后缀
+    - .mp3
+    - .wav
+    - .flac
+    - .ogg
+    - .m4a
+    - .mp4
+    - .avi
+    - .mov
+    - .mkv
+    - .webm
+  emotions:                  # 情感分类配置（可自由增删）
+    - id: "happy"
+      name: "Happy / 高兴"
+      color: "#FFD700"
+      icon: "😊"
+    - id: "sad"
+      name: "Sad / 悲伤"
+      color: "#4169E1"
+      icon: "😢"
+    - id: "angry"
+      name: "Angry / 愤怒"
+      color: "#DC143C"
+      icon: "😠"
+    - id: "fear"
+      name: "Fear / 恐惧"
+      color: "#8B008B"
+      icon: "😨"
+    - id: "surprise"
+      name: "Surprise / 惊讶"
+      color: "#FF8C00"
+      icon: "😲"
+    - id: "disgust"
+      name: "Disgust / 厌恶"
+      color: "#228B22"
+      icon: "🤢"
+    - id: "contempt"
+      name: "Contempt / 轻蔑"
+      color: "#8B4513"
+      icon: "😤"
+    - id: "neutral"
+      name: "Neutral / 中性"
+      color: "#808080"
+      icon: "😐"
